@@ -43,6 +43,21 @@ public class Player : MonoBehaviour
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
         
+        Vector3 movement = transform.forward * vertical + transform.right * horizontal;
+
+        movement = movement.normalized;
+
+        _playerRigidbody.linearVelocity = new Vector3(
+            movement.x * _moveSpeed,
+            _playerRigidbody.linearVelocity.y,
+            movement.z * _moveSpeed
+        );
+
+        if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
+        {
+            _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+            _isGrounded = false;
+        }
 
         // This rotates the ball as you move.
         // You don't need to change this code.
@@ -51,6 +66,14 @@ public class Player : MonoBehaviour
             (vertical * transform.right))
             * _torqueForce
         );
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            _isGrounded = true;
+        }
     }
 
     // ------------------------------------------------------------------------

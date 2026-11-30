@@ -15,6 +15,8 @@ public class Collectable : MonoBehaviour
     private void Start ()
     {
         _gameController = FindFirstObjectByType<GameController>();
+        _colliders = GetComponents<Collider>();
+        _rigidbody = GetComponent<Rigidbody>();
     }
 
     // ------------------------------------------------------------------------
@@ -23,7 +25,13 @@ public class Collectable : MonoBehaviour
     {
         // Set the new parent and position of the Collectable.
         // Disable all of this object's colliders.
-
+        transform.SetParent(GameObject.Find("Katamari").transform);
+        transform.position = GameObject.Find("Sphere").transform.position;
+        
+        foreach (Collider collider in _colliders)
+        {
+            collider.enabled = false;
+        }
         // This line sets the rigidbody to kinematic so it'll stop using physics.
         // (You don't need to change this.)
         _rigidbody.isKinematic = true;
@@ -37,17 +45,25 @@ public class Collectable : MonoBehaviour
     {
         // Reset this object's parent so it's no longer attached to the Katamari,
         //  and give it a new position ABOVE the Katamari sphere.
-        
+        transform.SetParent(null);
 
         // Enable all of this object's colliders.
-        
+        Transform sphere = GameObject.Find("Sphere").transform;
+        transform.position = sphere.position + Vector3.up * (sphere.lossyScale.x / 2.0f + 0.5f);
+
+        foreach (Collider collider in _colliders)
+        {
+            collider.enabled = true;
+        }
+
+        _rigidbody.isKinematic = false;
 
         // This line sets the rigidbody to kinematic so it'll start using physics again.
         // (You don't need to change this.)
         _rigidbody.isKinematic = false;
 
         // Add a force to the rigidbody to make it fly upwards.
-
+        _rigidbody.AddForce(Vector3.up * 5.0f, ForceMode.Impulse);
         // Tell the UI that we removed this item.
         
     }
