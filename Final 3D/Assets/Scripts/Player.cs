@@ -42,6 +42,8 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
+        _animator.SetBool("isWalking", vertical != 0 || horizontal != 0);
+        Debug.Log("Vertical: " + vertical + " Horizontal: " + horizontal);
         
         Vector3 movement = transform.forward * vertical + transform.right * horizontal;
 
