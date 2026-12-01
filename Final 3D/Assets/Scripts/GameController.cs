@@ -8,6 +8,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private float _maxTimeSeconds;
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
+    [SerializeField] private TMP_Text _timerText;
 
     // Add member variables to store references to all of the UI text.
 
@@ -32,6 +33,7 @@ public class GameController : MonoBehaviour
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;
+            _timerText.text = "Time: " + Mathf.CeilToInt(_timeRemaining);
             
             // Update the game timer text.
 
@@ -51,7 +53,8 @@ public class GameController : MonoBehaviour
         SetGameEnabled(true);
 
         _timeRemaining = _maxTimeSeconds;
-        
+        _timerText.text = "Time: " + Mathf.CeilToInt(_timeRemaining);
+    
         // Update the game timer text.
     }
 
@@ -66,6 +69,7 @@ public class GameController : MonoBehaviour
     private void EndGame()
     {
         SetGameEnabled(false);
+        _timerText.text = "Time: 0";
         _gameOverUI.SetActive(true);
 
         // Update the final score text in the game over UI.
