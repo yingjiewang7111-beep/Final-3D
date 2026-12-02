@@ -14,6 +14,8 @@ public class Katamari : MonoBehaviour
     //      objects we've collected named _katamariCollection.
     // Then, uncomment the code in SetSpherePosition().
     private List<Collectable> _katamariCollection;
+    private bool _canEject = true;
+    private float _ejectCooldown = 0.5f;
     // ------------------------------------------------------------------------
     // There's probably a member variable you need to declare in a built-in
     //      Unity method that runs once, before Update starts...
@@ -28,10 +30,12 @@ public class Katamari : MonoBehaviour
         Debug.Log("Trigger detected: " + otherCollider.name);
 
         // Check if we hit an Obstacle
-        if (otherCollider.CompareTag("Obstacle"))
+        if (otherCollider.CompareTag("Obstacle") && _canEject)
         {
+
             if (_katamariCollection.Count > 0)
             {
+                _canEject = false;
                 // Grab a random collectable from the Katamari
                 int randomIndex = Random.Range(0, _katamariCollection.Count);
                 Collectable droppedItem = _katamariCollection[randomIndex];
@@ -51,6 +55,8 @@ public class Katamari : MonoBehaviour
 
                 // Play the unequip sound
                 _unequipAudioSource.Play();
+
+                Invoke(nameof(ResetEject), _ejectCooldown);
             }
 
             return;
@@ -78,7 +84,10 @@ public class Katamari : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    
+    private void ResetEject()
+    {
+        _canEject = true;
+    }
 
     // ------------------------------------------------------------------------
     // Uncomment this method by removing the /* and */ AFTER you've added the
